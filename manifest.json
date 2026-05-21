@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "WebShot Pro",
+  "version": "1.0.0",
+  "description": "AI-powered full-page screenshot and screen recording extension",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "offscreen",
+    "tabs",
+    "notifications",
+    "desktopCapture",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://nayem.net/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WebShot Pro",
+    "default_icons": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/capture.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/gif.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
